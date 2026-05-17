@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shrikar Sortur's portfolio website — student developer, AI enthusiast, blockchain builder, and full-stack creator.">
+<meta name="theme-color" content="#08080f">
+<title>Shrikar Sortur — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080f;
+  --bg2: #0f0f1a;
+  --card: #14141f;
+  --border: rgba(139,92,246,0.14);
+  --text: #f0eeff;
+  --muted: #9090b8;
+  --accent: #8b5cf6;
+  --accent2: #06d6a0;
+  --accent3: #f59e0b;
+  --grad: linear-gradient(135deg, #8b5cf6, #06d6a0);
+}
+body.light {
+  --bg: #fafafa;
+  --bg2: #f0f0f8;
+  --card: #ffffff;
+  --border: rgba(139,92,246,0.12);
+  --text: #1a1a2e;
+  --muted: #6060a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;min-height:100vh}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+a{text-decoration:none;color:inherit}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(8,8,15,0.88);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+body.light nav{background:rgba(250,250,250,0.92)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nbtn{background:none;border:none;cursor:pointer;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:6px;color:var(--muted);transition:color .2s;font-family:'DM Sans',sans-serif;text-transform:capitalize;letter-spacing:.3px}
+.nbtn:hover,.nbtn.on{color:var(--accent)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:14px;margin-left:8px;color:var(--text)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 28px 40px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 50%,rgba(139,92,246,.1),transparent),radial-gradient(ellipse 50% 45% at 85% 50%,rgba(6,214,160,.07),transparent)}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;max-width:1080px;margin:0 auto;width:100%}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);border-radius:30px;padding:6px 16px;margin-bottom:20px}
+.hero-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+.hero-pill-txt{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.5px}
+.hero-name{font-family:'Syne',sans-serif;font-size:54px;font-weight:800;line-height:1.05;margin-bottom:12px;letter-spacing:-1.5px}
+.g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-typed{font-size:18px;color:var(--muted);margin-bottom:20px;min-height:26px;font-weight:400}
+.tcur{color:var(--accent);animation:blink 1s infinite}
+.hero-bio{font-size:15px;line-height:1.75;color:var(--muted);margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-p{background:var(--grad);color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-p:hover{opacity:.88}
+.btn-o{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.btn-o:hover{background:rgba(139,92,246,.08)}
+.btn-r{background:transparent;color:var(--accent2);border:1.5px solid var(--accent2);border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-r:hover{background:rgba(6,214,160,.08)}
+
+/* Avatar */
+.photo-wrap{animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.photo-ring{width:290px;height:290px;border-radius:50%;padding:3px;background:var(--grad);position:relative}
+.photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center}
+.photo-inner img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.avatar-text{font-family:'Syne',sans-serif;font-size:88px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;user-select:none}
+.ftag{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:12px;backdrop-filter:blur(8px)}
+.ftag-icon{font-size:18px}
+.ftag-l{font-size:10px;color:var(--muted)}
+.ftag-v{font-size:12.5px;font-weight:600}
+.ftag-1{bottom:14px;right:-18px}
+.ftag-2{top:16px;left:-30px}
+
+/* ── SECTIONS ── */
+.sec{padding:80px 28px}
+.sec-alt{background:var(--bg2)}
+.container{max-width:1050px;margin:0 auto}
+.sec-hdr{margin-bottom:40px}
+.sec-pill{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sec-line{width:28px;height:2px;background:var(--accent);border-radius:1px}
+.sec-tag{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.sec-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.5px}
+.sec-center .sec-pill,.sec-center .sec-hdr{justify-content:center;text-align:center}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-text p{font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:14px}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ac{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 14px;text-align:center;transition:transform .2s,box-shadow .2s}
+.ac:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(139,92,246,.12)}
+.ac-icon{font-size:24px;margin-bottom:8px}
+.ac-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.ac-desc{font-size:11px;color:var(--muted)}
+
+/* Education */
+.tl{position:relative;padding-left:54px}
+.tl-track{position:absolute;left:18px;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2))}
+.tl-item{margin-bottom:26px;position:relative}
+.tl-dot-on{position:absolute;left:-44px;top:18px;width:20px;height:20px;border-radius:50%;background:var(--grad);z-index:1}
+.tl-dot-on::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(139,92,246,.3);animation:pulse 2s infinite}
+.tl-dot-off{position:absolute;left:-44px;top:18px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:2px solid var(--muted);z-index:1}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;transition:transform .2s}
+.tl-card:hover{transform:translateX(5px)}
+.tl-hdr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tl-deg{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-period{font-size:12px;color:var(--accent2);font-weight:600;white-space:nowrap}
+.tl-inst{font-size:13px;color:var(--muted)}
+.curr-badge{font-size:10px;background:rgba(139,92,246,.14);color:var(--accent);border:1px solid rgba(139,92,246,.3);border-radius:20px;padding:2px 9px;font-weight:700}
+.score-badge{font-size:11px;color:var(--accent2);margin-top:4px;font-weight:500}
+
+/* Skills */
+.skills-tag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.sk-tag{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--text);transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:6px}
+.sk-tag:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(139,92,246,.15)}
+
+/* Certs */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cert-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(139,92,246,.13)}
+.cert-glow{position:absolute;top:-10px;right:-10px;width:90px;height:90px;background:radial-gradient(circle,rgba(139,92,246,.12),transparent)}
+.cert-icon{font-size:34px;margin-bottom:10px}
+.cert-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.cert-footer{display:flex;justify-content:space-between;align-items:center}
+.cert-org{font-size:13px;color:var(--accent);font-weight:600}
+.cert-yr{font-size:11px;color:var(--muted)}
+.cert-check{margin-top:10px;font-size:11.5px;color:var(--accent2);font-weight:600;display:flex;align-items:center;gap:4px}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(139,92,246,.13)}
+.proj-icon{font-size:30px}
+.proj-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
+.proj-link{font-size:11.5px;color:var(--accent2);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;background:rgba(139,92,246,.1);color:var(--accent);border:1px solid rgba(139,92,246,.22);border-radius:20px;padding:3px 10px;font-weight:500}
+
+/* Contact */
+#contact{text-align:center}
+.contact-desc{font-size:15px;color:var(--muted);line-height:1.75;max-width:520px;margin:0 auto 36px}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.soc-btn{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.soc-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(139,92,246,.22)}
+.email-btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none}
+
+/* Resume Manager */
+#resume-manager{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+#resume-manager.open{display:flex}
+.rm-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;max-width:480px;width:90%;text-align:center}
+.rm-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px}
+.rm-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.rm-drop{border:2px dashed var(--accent);border-radius:12px;padding:32px 20px;cursor:pointer;margin-bottom:16px;transition:background .2s;position:relative}
+.rm-drop:hover{background:rgba(139,92,246,.05)}
+.rm-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rm-drop-icon{font-size:36px;margin-bottom:10px}
+.rm-drop-txt{font-size:14px;color:var(--muted)}
+.rm-status{font-size:13px;color:var(--accent2);font-weight:600;min-height:20px;margin-bottom:16px}
+.rm-current{font-size:12px;color:var(--muted);margin-bottom:20px}
+.rm-current span{color:var(--accent);font-weight:600}
+.rm-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rm-save{background:var(--grad);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.rm-close{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.rm-delete{background:transparent;color:#ef4444;border:1px solid #ef444444;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:22px 28px;text-align:center;font-size:13px;color:var(--muted)}
+footer span{color:var(--accent);font-weight:600}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+@media(max-width:750px){
+  .hero-grid{grid-template-columns:1fr}
+  .photo-wrap{display:flex;margin-top:40px;justify-content:center}
+  .photo-ring{width:200px;height:200px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .about-text{order:2}
+  .about-cards{order:1;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-name{font-size:38px}
+  .sec-title{font-size:26px}
+  .skills-tag-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .proj-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S</div>
+  <div class="nav-links">
+    <button class="nbtn on" onclick="goTo('about')">About</button>
+    <button class="nbtn" onclick="goTo('education')">Education</button>
+    <button class="nbtn" onclick="goTo('skills')">Skills</button>
+    <button class="nbtn" onclick="goTo('certifications')">Certs</button>
+    <button class="nbtn" onclick="goTo('projects')">Projects</button>
+    <button class="nbtn" onclick="goTo('contact')">Contact</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid container">
+    <div>
+      <div class="hero-pill">
+        <div class="hero-pill-dot"></div>
+        <span class="hero-pill-txt">OPEN TO OPPORTUNITIES</span>
+      </div>
+      <h1 class="hero-name">Hi, I'm<br><span class="g">Shrikar Sortur</span></h1>
+      <div class="hero-typed"><span id="typed" style="color:var(--accent2)"></span><span class="tcur">|</span></div>
+      <p class="hero-bio">A passionate 2nd-year Computer Science Engineering student at REC Hulkoti building at the intersection of AI, blockchain & full-stack development — turning complex ideas into elegant digital solutions.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="goTo('projects')">View Projects</button>
+        <button class="btn-o" onclick="goTo('contact')">Get in Touch</button>
+        <button class="btn-r" id="downloadResumeBtn" onclick="downloadResume()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </button>
+        <button class="btn-o" onclick="openResumeManager()" title="Update Resume" style="padding:11px 14px;font-size:13px">⚙️ Update</button>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-ring" style="position:relative">
+        <div class="photo-inner" id="photoInner">
+          <div class="avatar-text">SS</div>
+        </div>
+        <div class="ftag ftag-1">
+          <div class="ftag-icon">🎓</div>
+          <div><div class="ftag-l">Currently</div><div class="ftag-v">2nd Year CSE</div></div>
+        </div>
+        <div class="ftag ftag-2">
+          <div class="ftag-icon">📍</div>
+          <div><div class="ftag-l">Based in</div><div class="ftag-v">Gadag, KA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec sec-alt">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-pill"><div class="sec-line"></div><span class="sec-tag">About Me</span></div>
+      <h2 class="sec-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a 2nd-year Computer Science Engineering student at RTE's Societies Rural Engineering College, Hulkoti, Gadag, with a CGPA of <strong>8.81/10</strong>. I'm passionate about writing clean code and building meaningful products.</p>
+        <p>My journey spans from classical C programming and data structures to modern AI and blockchain applications. I believe in learning by building — every project is a new opportunity to grow.</p>
+        <p>I hold certifications from Outskill, Udemy, and The Hashgraph Association, and am constantly expanding my skills across the full technology stack.</p>
+      </div>
+      <div class="about-cards">
+        <div class="ac"><div class="ac-icon">🚀</div><div class="ac-title">Fast Learner</div><div class="ac-desc">Quick to pick up new tech</div></div>
+        <div class="ac"><div class="ac-icon">🔭</div><div class="ac-title">Builder</div><div class="ac-desc">Love creating real projects</div></div>
+        <div class="ac"><div class="ac-icon">🎵</div><div class="ac-title">Tabla Player</div><div class="ac-desc">Music, discipline & rhythm</div></div>
+        <div class="ac"><div class="ac-icon">💡</div><div class="ac-title">Innovative</div><div class="ac-desc">Creative problem solver</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-pill"><div class="sec-line"></div><span class="sec-tag">Education</span></div>
+      <h2 class="sec-title">Education Timeline</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-track"></div>
+      <div class="tl-item">
+        <div class="tl-dot-on"></div>
+        <div class="tl-card">
+          <div class="tl-hdr">
+            <div class="tl-deg">🎓 Bachelor of Engineering (CSE) <span class="curr-badge">Current · 2nd Year</span></div>
+            <span class="tl-period">2024 – Present</span>
+          </div>
+          <p class="tl-inst">RTE's Societies Rural Engineering College, Hulkoti, Gadag, Karnataka</p>
+          <p class="score-badge">CGPA: 8.81 / 10</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-off"></div>
+        <div class="tl-card">
+          <div class="tl-hdr">
+            <div class="tl-deg">📚 Pre-University (11th & 12th)</div>
+            <span class="tl-period">2022 – 2024</span>
+          </div>
+          <p class="tl-inst">Dr. R.B. Patil Mahesh PU College, Hubli, Karnataka</p>
+          <p class="score-badge">Score: 86%</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot-off"></div>
+        <div class="tl-card">
+          <div class="tl-hdr">
+            <div class="tl-deg">🏫 Schooling (1st – 10th)</div>
+            <span class="tl-period">2012 – 2022</span>
+          </div>
+          <p class="tl-inst">Chinmaya Vidyalaya, Hubli, Karnataka</p>
+          <p class="score-badge">Score: 89.94%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec sec-alt">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-pill"><div class="sec-line"></div><span class="sec-tag">Skills</span></div>
+      <h2 class="sec-title">Technical Skills</h2>
+    </div>
+    <div class="skills-tag-grid" id="skillsGrid">
+      <span class="sk-tag">⚙️ C Programming</span>
+      <span class="sk-tag">🐍 Python</span>
+      <span class="sk-tag">☕ Java (OOPs)</span>
+      <span class="sk-tag">🔗 Data Structures &amp; Algorithms</span>
+      <span class="sk-tag">⛓️ Blockchain</span>
+      <span class="sk-tag">🌐 Full Stack Web Development</span>
+      <span class="sk-tag">🤖 AI Generalist</span>
+      <span class="sk-tag">⚛️ React.js</span>
+      <span class="sk-tag">🎨 Tailwind CSS</span>
+      <span class="sk-tag">📦 Express.js</span>
+      <span class="sk-tag">🍃 MongoDB</span>
+      <span class="sk-tag">🛠️ Git &amp; GitHub</span>
+      <span class="sk-tag">💻 HTML · CSS · JavaScript</span>
+      <span class="sk-tag">⚡ Vite &amp; VS Code</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="sec">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-pill"><div class="sec-line"></div><span class="sec-tag">Certifications</span></div>
+      <h2 class="sec-title">Certifications</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-glow"></div>
+        <div class="cert-icon">🤖</div>
+        <div class="cert-title">AI Generalist Certification</div>
+        <div class="cert-footer"><span class="cert-org">Outskill</span><span class="cert-yr">2024</span></div>
+        <div class="cert-check">✓ Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-glow"></div>
+        <div class="cert-icon">🌐</div>
+        <div class="cert-title">Full Stack Web Development</div>
+        <div class="cert-footer"><span class="cert-org">Udemy</span><span class="cert-yr">2024</span></div>
+        <div class="cert-check">✓ Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-glow"></div>
+        <div class="cert-icon">⛓️</div>
+        <div class="cert-title">Hashgraph Developer Certification</div>
+        <div class="cert-footer"><span class="cert-org">The Hashgraph Association</span><span class="cert-yr">2024</span></div>
+        <div class="cert-check">✓ Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec sec-alt">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-pill"><div class="sec-line"></div><span class="sec-tag">Projects</span></div>
+      <h2 class="sec-title">Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-icon">📊</div>
+        <div class="proj-title">Study Flow — Student Productivity Tracker</div>
+        <p class="proj-desc">A responsive productivity web app for managing daily tasks, study goals, and progress tracking. Built with a clean, intuitive UI using React.js and Tailwind CSS.</p>
+        <a class="proj-link" href="https://github.com/Shrikar-19/Study-Flow-Student-Productivity-tracker-app" target="_blank">↗ View on GitHub</a>
+        <div class="proj-tags"><span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Productivity</span></div>
+      </div>
+    </div>
+    <p style="margin-top:24px;font-size:14px;color:var(--muted)">More projects coming soon...</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="container">
+    <div class="sec-hdr sec-center" style="text-align:center">
+      <div class="sec-pill" style="justify-content:center"><div class="sec-line"></div><span class="sec-tag">Contact</span><div class="sec-line"></div></div>
+      <h2 class="sec-title">Get in Touch</h2>
+    </div>
+    <p class="contact-desc">Always open to new opportunities, collaborations, and conversations. Whether you have a project in mind or just want to say hello — drop me a message!</p>
+    <div class="socials">
+      <a class="soc-btn" href="https://github.com/Shrikar-19" target="_blank" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <a class="soc-btn" href="https://www.linkedin.com/in/shrikar-sortur" target="_blank" title="LinkedIn" style="color:#0077b5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a class="soc-btn" href="https://x.com/shrikar1008" target="_blank" title="X / Twitter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="soc-btn" href="https://www.facebook.com/share/1G545G48ci/" target="_blank" title="Facebook" style="color:#1877f2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a class="soc-btn" href="mailto:shrikarsortur35@gmail.com" title="Email" style="color:#ea4335">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      </a>
+      <a class="soc-btn" href="tel:8971428421" title="Phone" style="color:var(--accent2)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.78 19.79 19.79 0 01.34 2.18 2 2 0 012.32 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+    <a class="email-btn" href="mailto:shrikarsortur35@gmail.com">✉️ Send me a message</a>
+  </div>
+</section>
+
+<footer>© 2026 Shrikar Sortur. All rights reserved.</footer>
+
+<!-- RESUME MANAGER MODAL -->
+<div id="resume-manager">
+  <div class="rm-box">
+    <div class="rm-title">🔒 Resume Manager</div>
+    <p class="rm-sub">Only you can access this. Upload a new PDF to replace the current resume. It stays in your browser's local storage.</p>
+    <div class="rm-drop" id="dropZone">
+      <input type="file" accept=".pdf" id="resumeFile" onchange="handleFileSelect(event)">
+      <div class="rm-drop-icon">📄</div>
+      <div class="rm-drop-txt">Click to select or drag & drop your resume PDF</div>
+    </div>
+    <div class="rm-status" id="rmStatus"></div>
+    <div class="rm-current" id="rmCurrent">Current: <span>Default resume loaded</span></div>
+    <div class="rm-btns">
+      <button class="rm-save" onclick="saveResume()">💾 Save Resume</button>
+      <button class="rm-delete" onclick="deleteResume()">🗑 Remove</button>
+      <button class="rm-close" onclick="closeResumeManager()">✕ Close</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600">📸 Update Profile Photo</div>
+    <div class="rm-drop" id="photoDropZone" style="padding:20px">
+      <input type="file" accept="image/*" id="photoFile" onchange="handlePhotoSelect(event)">
+      <div class="rm-drop-icon" style="font-size:28px">🖼️</div>
+      <div class="rm-drop-txt" style="font-size:13px">Click to upload a profile photo (JPG/PNG)</div>
+    </div>
+    <div class="rm-status" id="photoStatus"></div>
+    <button class="rm-save" onclick="savePhoto()" style="width:100%;margin-top:4px">💾 Save Photo</button>
+  </div>
+</div>
+
+<script>
+// ─── THEME ───────────────────────────────────────────
+var dark = true;
+function toggleTheme() {
+  dark = !dark;
+  document.body.classList.toggle('light', !dark);
+  document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+}
+
+// ─── SMOOTH SCROLL ───────────────────────────────────
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── TYPING ANIMATION ────────────────────────────────
+var titles = ['Computer Science Engineer','Full Stack Developer','AI Generalist','Blockchain Developer','React.js Developer'];
+var ti = 0, ci = 0, del = false;
+function type() {
+  var cur = titles[ti];
+  if (!del) {
+    if (ci < cur.length) { document.getElementById('typed').textContent = cur.slice(0, ++ci); setTimeout(type, 60); }
+    else { del = true; setTimeout(type, 1800); }
+  } else {
+    if (ci > 0) { document.getElementById('typed').textContent = cur.slice(0, --ci); setTimeout(type, 28); }
+    else { del = false; ti = (ti + 1) % titles.length; setTimeout(type, 250); }
+  }
+}
+setTimeout(type, 800);
+
+// ─── SKILL BARS ──────────────────────────────────────
+
+
+// ─── ACTIVE NAV ──────────────────────────────────────
+window.addEventListener('scroll', function() {
+  var secs = ['about','education','skills','certifications','projects','contact'];
+  var btns = document.querySelectorAll('.nbtn');
+  secs.forEach(function(id, i) {
+    var el = document.getElementById(id);
+    if (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top <= 80 && r.bottom > 80) {
+        btns.forEach(function(b) { b.classList.remove('on'); });
+        if (btns[i]) btns[i].classList.add('on');
+      }
+    }
+  });
+});
+
+// ─── RESUME LOGIC ────────────────────────────────────
+// Default resume as base64 (embedded from the uploaded PDF)
+
+var selectedResumeFile = null;
+var selectedPhotoFile = null;
+
+// Open Resume Manager Modal
+function openResumeManager() {
+  document.getElementById('resume-manager').classList.add('open');
+}
+
+// Close Resume Manager Modal
+function closeResumeManager() {
+  document.getElementById('resume-manager').classList.remove('open');
+  selectedResumeFile = null;
+  selectedPhotoFile = null;
+  document.getElementById('rmStatus').textContent = '';
+  document.getElementById('photoStatus').textContent = '';
+}
+
+// Handle Resume File Selection
+function handleFileSelect(event) {
+  var file = event.target.files[0];
+  if (file && file.type === 'application/pdf') {
+    selectedResumeFile = file;
+    document.getElementById('rmStatus').textContent = '✓ PDF selected: ' + file.name;
+  } else {
+    selectedResumeFile = null;
+    document.getElementById('rmStatus').textContent = '✗ Please select a valid PDF file';
+    document.getElementById('rmStatus').style.color = '#ef4444';
+  }
+}
+
+// Handle Photo File Selection
+function handlePhotoSelect(event) {
+  var file = event.target.files[0];
+  if (file && file.type.startsWith('image/')) {
+    selectedPhotoFile = file;
+    document.getElementById('photoStatus').textContent = '✓ Photo selected: ' + file.name;
+  } else {
+    selectedPhotoFile = null;
+    document.getElementById('photoStatus').textContent = '✗ Please select a valid image file';
+    document.getElementById('photoStatus').style.color = '#ef4444';
+  }
+}
+
+// Save Resume to LocalStorage
+function saveResume() {
+  if (!selectedResumeFile) {
+    alert('Please select a resume PDF first');
+    return;
+  }
+  
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    localStorage.setItem('userResume', e.target.result);
+    localStorage.setItem('resumeFileName', selectedResumeFile.name);
+    document.getElementById('rmStatus').textContent = '✓ Resume saved successfully!';
+    document.getElementById('rmStatus').style.color = 'var(--accent2)';
+    document.getElementById('rmCurrent').innerHTML = 'Current: <span>' + selectedResumeFile.name + '</span>';
+    selectedResumeFile = null;
+    document.getElementById('resumeFile').value = '';
+    setTimeout(closeResumeManager, 1500);
+  };
+  reader.readAsDataURL(selectedResumeFile);
+}
+
+// Save Photo to LocalStorage
+function savePhoto() {
+  if (!selectedPhotoFile) {
+    alert('Please select a photo first');
+    return;
+  }
+  
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    localStorage.setItem('userPhoto', e.target.result);
+    document.getElementById('photoStatus').textContent = '✓ Photo saved successfully!';
+    document.getElementById('photoStatus').style.color = 'var(--accent2)';
+    
+    // Update the photo display
+    var photoInner = document.getElementById('photoInner');
+    photoInner.innerHTML = '<img src="' + e.target.result + '" alt="Profile">';
+    
+    selectedPhotoFile = null;
+    document.getElementById('photoFile').value = '';
+    setTimeout(closeResumeManager, 1500);
+  };
+  reader.readAsDataURL(selectedPhotoFile);
+}
+
+// Delete Resume from LocalStorage
+function deleteResume() {
+  if (confirm('Are you sure you want to delete the resume?')) {
+    localStorage.removeItem('userResume');
+    localStorage.removeItem('resumeFileName');
+    document.getElementById('rmCurrent').innerHTML = 'Current: <span>Default resume loaded</span>';
+    document.getElementById('rmStatus').textContent = '✓ Resume deleted';
+    setTimeout(closeResumeManager, 1000);
+  }
+}
+
+// Download Resume
+function downloadResume() {
+  var resumeData = localStorage.getItem('userResume');
+  
+  if (resumeData) {
+    // Download from localStorage
+    var link = document.createElement('a');
+    link.href = resumeData;
+    link.download = 'Shrikar_Sortur_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } else {
+    // Download from public folder
+    var link = document.createElement('a');
+    link.href = 'public/resume.pdf';
+    link.download = 'Shrikar_Sortur_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+}
+
+// Load saved photo on page load
+function loadSavedPhoto() {
+  var savedPhoto = localStorage.getItem('userPhoto');
+  if (savedPhoto) {
+    var photoInner = document.getElementById('photoInner');
+    photoInner.innerHTML = '<img src="' + savedPhoto + '" alt="Profile">';
+  } else {
+    // Try to load default profile image from public folder
+    var photoInner = document.getElementById('photoInner');
+    photoInner.innerHTML = '<img src="public/images/profile.jpg" alt="Profile" onerror="this.parentElement.innerHTML=\'<div class=avatar-text>SS</div>\';">';
+  }
+}
+
+// Load saved photo when page loads
+document.addEventListener('DOMContentLoaded', loadSavedPhoto);
+</script>
+</body>
+</html>
